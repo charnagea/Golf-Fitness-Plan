@@ -1,18 +1,33 @@
 # Golf Plan
 
-Personal Android app for the 26-week home golf fitness plan (23 Nov 2026 – 23 May 2027).
+Personal Android app for a 26-week gym plan: golf strength plus 20 kg of weight loss.
+Three sessions a week, incline walking in every session, built around a full commercial gym.
 
-- Week and day tabs with every session, exercise descriptions and sets × reps
-- Tick off exercises; progress is saved on the phone (app storage, kept across updates)
-- "Continue where I left off" jumps to the next unfinished session
-- Back up / restore progress as text (share to Notes, email, Drive)
+- 26 week tabs, three sessions each (A lower, B upper, C full body and rotation)
+- Every exercise has sets, reps, a how-to and what it does for the swing
+- Tick off each line; progress is saved on the phone and survives app updates
+- Weight log with a chart and a 20 kg progress bar
+- Start date is settable, so the calendar shifts if you join the gym later
+- Back up and restore everything as text
 
 ## Install / update
 1. Open the latest release under **Releases** on your phone.
 2. Download `GolfPlan-N.apk` and open it. Allow installing from your browser if Android asks.
 3. Newer builds install over the old one and keep your progress (same signing key every build).
 
+## Phases
+| Weeks | Phase | Main lifts |
+|---|---|---|
+| 1–4 | Foundation | 2–3 × 12–15, RPE 6 |
+| 5–11 | Build | 3 × 12 then 3 × 10, RPE 7–8 |
+| 12 | Deload | 2 sets, RPE 6 |
+| 13–19 | Strength | 4 × 8 then 4 × 6, RPE 8 |
+| 20 | Deload | 2 sets, RPE 6 |
+| 21–26 | Power and speed | Power 3–4 × 5 fast, strength 3 × 5 |
+
+Check-in weeks (weight, waist, movement, 8-rep strength markers): 1, 12, 20, 26.
+
 ## Editing the plan
-The whole schedule lives in `app/src/main/assets/index.html` (the `EX` exercise library and the `session*` functions). Push to `main` and GitHub builds a new APK.
+Everything lives in `app/src/main/assets/index.html`: the `EX` exercise library, `sessionPlan()` for the session layouts, `rx()` for sets and reps, and `cardio()` for the walking. Push to `main` and GitHub builds a new APK.
 
 Note: `keystore.b64` is the app's signing key, committed on purpose so every build can update the installed app. Keep this repository private.
