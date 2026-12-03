@@ -95,6 +95,21 @@ summary::before{content:"▸ "}
 details[open] summary::before{content:"▾ "}
 details p{margin:6px 0 0;max-width:62ch}
 details .why{color:var(--fairway);font-weight:500}
+.ph{position:relative;height:270px;margin:8px 0 2px;background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.ph img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;padding:6px 6px 20px}
+.ph img.b{animation:swap 2.4s steps(1,end) infinite}
+@keyframes swap{0%,50%{opacity:0}50.01%,100%{opacity:1}}
+.ph .cap{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:12px;color:var(--muted)}
+.ph .fb{display:none}
+.ph.bad{height:auto;border:0;background:none}
+.ph.bad img,.ph.bad .cap{display:none}
+.ph.bad .fb{display:block}
+.ph.bad .fb .fig{margin:0}
+@media (prefers-reduced-motion: reduce){
+  .ph{display:flex;height:230px}
+  .ph img{position:static;width:50%;padding:6px 3px 20px}
+  .ph img.b{animation:none;opacity:1}
+}
 .fig{display:block;width:100%;max-width:360px;height:auto;margin:8px 0 2px;background:var(--paper);border:1px solid var(--line);border-radius:8px}
 .fig path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .fig .near{stroke:var(--ink)}
@@ -136,7 +151,8 @@ details .why{color:var(--fairway);font-weight:500}
     <button class="btn" type="button" id="restoreBtn">Restore</button>
     <button class="btn danger" type="button" id="resetBtn">Reset</button>
   </div>
-  <p class="small" style="margin-top:14px">Everything is saved on this phone and survives app updates. Back it up before changing phones. Pain is not a training variable: stop that exercise, swap it, and get it looked at if it persists.</p>
+  <p class="small" style="margin-top:14px">Exercise photos from the Free Exercise DB (public domain). Four movements have no photo in it and keep a drawing instead.</p>
+  <p class="small" style="margin-top:8px">Everything is saved on this phone and survives app updates. Back it up before changing phones. Pain is not a training variable: stop that exercise, swap it, and get it looked at if it persists.</p>
 
   <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
     <div class="dialog">
@@ -420,6 +436,15 @@ mbrot:[{th:162,sh:196,tr:6,ar:210,fo:146,th2:204,sh2:174,ar2:214,fo2:150,g:["flo
 mbscoop:[{th:144,sh:212,tr:38,ar:188,fo:180,ar2:192,fo2:184,g:["floor","ball"],l:"low and loaded"},
          {sc:.88,th:176,sh:182,tr:2,ar:34,fo:22,ar2:38,fo2:26,g:["floor","ballfly:14"],l:"scoop up and across"}]
 };
+const PHOTO={assistpull:0.667,backsquat:1.497,bandpull:1.497,bbbench:1.497,bbrow:1.497,boxjump:1.497,bss:0.667,cablerow:1.497,calf:1.497,chestpressm:1.497,chop:0.667,csrow:1.497,dbbench:1.497,dbohp:1.497,dbrdl:1.497,deadbug:1.803,exprow:1.497,facepull:1.497,farmer:1.497,gbridge:1.497,goblet:1.492,hangknee:1.497,hipthrust:1.497,intervals:1.492,landmine:0.667,latbound:1.497,latpull:1.642,legcurl:1.497,legpress:1.497,mbchest:1.497,mbrot:0.667,mbscoop:1.497,mbslam:0.686,ohp:1.497,pallof:1.648,plank:1.497,pullthrough:1.497,rdl:1.497,revlunge:1.497,rotpress:1.497,sarow:1.497,sideplank:1.497,trapbar:0.667,walkfinish:1.492,walklunge:1.497,walkwarm:1.492,wgs:1.497};
+function figure(id){
+  if(PHOTO[id]) return '<div class="ph" style="--ar:'+PHOTO[id]+'">'+
+    '<img src="img/'+id+'-0.webp" alt="Start position" loading="lazy" onerror="this.closest(\'.ph\').classList.add(\'bad\')">'+
+    '<img class="b" src="img/'+id+'-1.webp" alt="Finish position" loading="lazy">'+
+    '<span class="cap">start &rlarr; finish</span>'+
+    '<div class="fb">'+figSVG(id)+'</div></div>';
+  return figSVG(id);
+}
 function figSVG(id){
   const fr=POSE[id]; if(!fr) return "";
   let s='<svg class="fig" viewBox="0 0 215 102" role="img" aria-label="How the movement looks">';
@@ -660,7 +685,7 @@ function exHTML(w,d,bi,ii,it){
   const e=EX[it.id]||[it.id,"",""],k=key(w,d,bi+"."+ii,it.id),done=!!store[k];
   const cid="c-"+k.replace(/[^a-z0-9]/gi,"_");
   return '<div class="ex'+(done?" done":"")+'"><div class="exrow"><input type="checkbox" id="'+cid+'" data-k="'+esc(k)+'" '+(done?"checked":"")+'><label for="'+cid+'" class="exname">'+esc(e[0])+'</label><div class="rx">'+esc(it.rx)+'</div></div>'+
-    (e[1]?'<details><summary>How to do it</summary>'+figSVG(it.id)+'<p>'+esc(e[1])+'</p>'+(e[2]?'<p class="why">Golf: '+esc(e[2])+'</p>':'')+'</details>':'')+'</div>';
+    (e[1]?'<details><summary>How to do it</summary>'+figure(it.id)+'<p>'+esc(e[1])+'</p>'+(e[2]?'<p class="why">Golf: '+esc(e[2])+'</p>':'')+'</details>':'')+'</div>';
 }
 function renderMain(){
   const w=cur.w,d=cur.d,p=phase(w),s=plan(w,d);
