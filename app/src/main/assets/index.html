@@ -151,7 +151,7 @@ details .why{color:var(--fairway);font-weight:500}
     <button class="btn" type="button" id="restoreBtn">Restore</button>
     <button class="btn danger" type="button" id="resetBtn">Reset</button>
   </div>
-  <p class="small" style="margin-top:14px">Exercise photos from the Free Exercise DB (public domain). Four movements have no photo in it and keep a drawing instead.</p>
+  <p class="small" style="margin-top:14px">Exercise photos from the Free Exercise DB (public domain).</p>
   <p class="small" style="margin-top:8px">Everything is saved on this phone and survives app updates. Back it up before changing phones. Pain is not a training variable: stop that exercise, swap it, and get it looked at if it persists.</p>
 
   <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
@@ -436,7 +436,7 @@ mbrot:[{th:162,sh:196,tr:6,ar:210,fo:146,th2:204,sh2:174,ar2:214,fo2:150,g:["flo
 mbscoop:[{th:144,sh:212,tr:38,ar:188,fo:180,ar2:192,fo2:184,g:["floor","ball"],l:"low and loaded"},
          {sc:.88,th:176,sh:182,tr:2,ar:34,fo:22,ar2:38,fo2:26,g:["floor","ballfly:14"],l:"scoop up and across"}]
 };
-const PHOTO={assistpull:0.667,backsquat:1.497,bandpull:1.497,bbbench:1.497,bbrow:1.497,boxjump:1.497,bss:0.667,cablerow:1.497,calf:1.497,chestpressm:1.497,chop:0.667,csrow:1.497,dbbench:1.497,dbohp:1.497,dbrdl:1.497,deadbug:1.803,exprow:1.497,facepull:1.497,farmer:1.497,gbridge:1.497,goblet:1.492,hangknee:1.497,hipthrust:1.497,intervals:1.492,landmine:0.667,latbound:1.497,latpull:1.642,legcurl:1.497,legpress:1.497,mbchest:1.497,mbrot:0.667,mbscoop:1.497,mbslam:0.686,ohp:1.497,pallof:1.648,plank:1.497,pullthrough:1.497,rdl:1.497,revlunge:1.497,rotpress:1.497,sarow:1.497,sideplank:1.497,trapbar:0.667,walkfinish:1.492,walklunge:1.497,walkwarm:1.492,wgs:1.497};
+const PHOTO={ankle:1.492,assistpull:0.667,backsquat:1.497,bandpull:1.497,bbbench:1.497,bbrow:1.497,boxjump:1.497,bss:0.667,cablerow:1.497,calf:1.497,chestpressm:1.497,chop:0.667,csrow:1.497,dbbench:1.497,dbohp:1.497,dbrdl:1.497,deadbug:1.803,exprow:1.497,facepull:1.497,farmer:1.497,gbridge:1.497,goblet:1.492,hangknee:1.497,hipthrust:1.497,intervals:1.492,landmine:0.667,latbound:1.497,latpull:1.642,legcurl:1.497,legpress:1.497,lift:0.667,mbchest:1.497,mbrot:0.667,mbscoop:1.497,mbslam:0.686,n9090:1.497,ohp:1.497,openbook:1.497,pallof:1.648,plank:1.497,pullthrough:1.497,rdl:1.497,revlunge:1.497,rotpress:1.497,sarow:1.497,sideplank:1.497,trapbar:0.667,walkfinish:1.492,walklunge:1.497,walkwarm:1.492,wgs:1.497};
 function figure(id){
   if(PHOTO[id]) return '<div class="ph" style="--ar:'+PHOTO[id]+'">'+
     '<img src="img/'+id+'-0.webp" alt="Start position" loading="lazy" onerror="this.closest(\'.ph\').classList.add(\'bad\')">'+
@@ -466,11 +466,11 @@ walkfinish:["Incline walk, finisher","Treadmill at 8–12% incline, 4.5–5.5 km
 intervals:["Incline intervals","5 rounds: 3 min at a hard incline (10–15%), then 2 min easy at 2–3%. Finish with 2 min easy.","Same calories in less time, once you have a base under you."],
 /* mobility */
 wgs:["World's greatest stretch","Step into a long lunge, put the same-side hand on the floor inside the front foot, drop that elbow towards the instep, then rotate the arm up to the ceiling.","Hips, hamstrings and upper back in one move."],
-n9090:["90-90 hip switches","Sit with one leg bent 90° in front and the other 90° out to the side. Keep the chest tall and rotate both knees over to the other side.","Hip rotation is what lets you turn instead of sway."],
-openbook:["Open book","Lie on your side, knees stacked and bent 90°, arms straight in front. Open the top arm across to the floor behind you, eyes following your hand.","Thoracic rotation, so your shoulders can turn without your hips going with them."],
+n9090:["Hip circles on all fours","On hands and knees, lift one knee out to the side and draw a slow circle with it, forwards then backwards. Keep the back flat and the hips level. Both legs.","Hip rotation is what lets you turn instead of sway."],
+openbook:["Seated spinal rotation","Sit tall on a bench with your feet planted and hands behind your head. Turn your chest as far round as it goes, keeping the hips still, then back the other way.","Thoracic rotation, so your shoulders can turn without your hips going with them."],
 bandpull:["Band pull-aparts","Light band at shoulder height, arms straight. Pull it apart until your hands are wide, squeezing the shoulder blades.","Wakes up the upper back so you hold posture under load."],
 gbridge:["Glute bridge","On your back, knees bent. Squeeze the glutes and lift the hips to a straight line from knees to shoulders.","Switches the glutes on before you squat or hinge."],
-ankle:["Ankle rocks","Half-kneeling, front foot flat. Drive the knee forward over the toes with the heel staying down. Both sides.","Ankle range keeps you down through the strike instead of standing up."],
+ankle:["Calf stretch against the wall","Hands on the wall, one leg back with the knee straight and the heel pressed down. Push the hips forward until the calf stretches. Then repeat with the back knee slightly bent. Both sides.","Ankle range keeps you down through the strike instead of standing up."],
 /* lower */
 legpress:["Leg press","Feet shoulder-width in the middle of the platform. Lower until your knees reach about 90°, push through the heels, stop just short of locking out.","Leg strength with no balance demand, so you can load it properly from week one."],
 legcurl:["Seated leg curl","Pad just above the heels. Curl down smoothly, resist on the way back up.","Hamstrings hold your spine angle at address."],
@@ -504,7 +504,7 @@ facepull:["Face pull","Rope at face height. Pull to your forehead with the elbow
 /* core, rotation, carries */
 pallof:["Pallof press","Side-on to a chest-height cable, handle at your chest. Press it straight out and hold 2 s without letting it twist you.","Resisting rotation is what lets your hips out-turn your chest."],
 chop:["Cable chop, high to low","Cable set high, standing side-on. Pull the handle diagonally down across your body, turning through the hips.","The downswing pattern, loaded."],
-lift:["Cable lift, low to high","Cable set low, standing side-on. Pull the handle diagonally up across your body.","The backswing pattern and the opposite diagonal."],
+lift:["Cable lift, low to high","Set the cable low and stand side-on. Pull the handle diagonally up across your body, turning through the hips. Same movement as the chop, running the other way.","The backswing pattern and the opposite diagonal."],
 rotpress:["Cable rotational press","Side-on to a chest-height cable, handle at the chest. Rotate away through the hips and press the handle out.","Ground-up sequencing: legs, then hips, then arms."],
 landmine:["Landmine rotation","Bar in a landmine, hold the end at chest height with both hands. Swing it side to side in an arc, pivoting the back foot.","Rotation under load with a quiet lower back."],
 farmer:["Farmer's carry","Heavy dumbbells at your sides, stand tall, short quick steps, no leaning.","Grip and trunk stiffness. Grip strength tracks with clubhead speed."],
